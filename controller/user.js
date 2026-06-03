@@ -67,6 +67,11 @@ const loginUser = async (req, res) => {
             return res.status(401).json({ message: 'Invalid email or password' })
         }
         const isPasswordValid = await decodePassword(userPassword, user.userPassword)
+        if (!isPasswordValid) {
+            return res.status(401).json({
+                message: "Invalid email or password"
+            })
+        }
         const payload = {
             name: user.userName,
             email: user.userEmail,
